@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SmallGPT</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    #chatbox {
+      width: 300px;
+      height: 400px;
+      background: white;
+      border: 1px solid #ccc;
+      padding: 10px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+
+    #inputArea {
+      display: flex;
+    }
+
+    input {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 8px;
+      border: none;
+      background: black;
+      color: white;
+      cursor: pointer;
+    }
+
+    .user {
+      text-align: right;
+      margin: 5px;
+    }
+
+    .bot {
+      text-align: left;
+      margin: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div>
+  <div id="chatbox"></div>
+
+  <div id="inputArea">
+    <input id="input" placeholder="Type something..." />
+    <button onclick="send()">Send</button>
+  </div>
+</div>
+
+<script>
+function send() {
+  let input = document.getElementById("input").value;
+  if (!input) return;
+
+  addMessage(input, "user");
+
+  let response = getResponse(input);
+
+  setTimeout(() => {
+    addMessage(response, "bot");
+  }, 300);
+
+  document.getElementById("input").value = "";
+}
+
+function addMessage(text, sender) {
+  let chatbox = document.getElementById("chatbox");
+  let msg = document.createElement("div");
+
+  msg.className = sender;
+  msg.innerText = text;
+
+  chatbox.appendChild(msg);
+  chatbox.scrollTop = chatbox.scrollHeight;
+}
+
+function getResponse(input) {
+  let text = input.toLowerCase();
+
+  // Greeting responses
+  let greetings = ["hello", "hi", "hey", "heya"];
+  if (greetings.includes(text)) {
+    let replies = [
+      "Hello, I'm SmallGPT! What do you need help with?",
+      "Hey! How do you need help?",
+      "Hey, how can I help you?"
+    ];
+    return replies[Math.floor(Math.random() * replies.length)];
+  }
+
+  // Math keyword
+  if (text === "math") {
+    return "Send me a math problem like 1+1!";
+  }
+
+  // Basic math solver
+  try {
+    if (/^[0-9+\-*/(). ]+$/.test(text)) {
+      let result = eval(text);
+      return "Answer: " + result;
+    }
+  } catch {
+    return "I couldn't solve that.";
+  }
+
+  return "I don't understand yet.";
+}
+
+// Enter key support
+document.getElementById("input").addEventListener("keypress", function(e) {
+  if (e.key === "Enter") {
+    send();
+  }
+});
+</script>
+
+</body>
+</html>
